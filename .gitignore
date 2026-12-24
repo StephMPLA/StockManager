@@ -1,0 +1,12 @@
+# Dépendances
+node_modules/
+
+# Fichiers compilés
+dist/
+
+# Variables d'environnement
+.env
+.env.local
+
+# Journaux
+*.log

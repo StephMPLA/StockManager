@@ -12,3 +12,21 @@ const produit = produitService.getProduitById(2);
 
 console.log(produit?.nom);
 console.table(produitService?.getProduitInStock());
+
+produitService.ajouterProduit({
+    id: 4,
+    nom: "Casque audio",
+    prix: 59.99,
+    stock: 12
+});
+try {
+    produitService.ajouterProduit({
+        id: 5,
+        nom: "Imprimante",
+        prix: -50,
+        stock: 10
+    });
+} catch (erreur) {
+    console.error(erreur);
+}
+console.table(produitService.getProduits());

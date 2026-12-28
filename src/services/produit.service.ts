@@ -71,6 +71,21 @@ export class ProduitService {
         produitExistant.description = produit.description;
     }
     /**
+     * Supprime un produit à partir de son identifiant.
+     *
+     * @param id - Identifiant du produit à supprimer.
+     * @throws Si le produit est introuvable.
+     */
+    public supprimerProduit(id: number): void {
+        const produitExistant = this.getProduitById(id);
+
+        if (produitExistant === undefined) {
+            throw new Error("Ce produit n'existe pas.");
+        }
+
+        this.produits = this.produits.filter(produit => produit.id !== id);
+    }
+    /**
      * Vérifie que le produit respecte les règles métier.
      *
      * @param produit - Produit à valider.
